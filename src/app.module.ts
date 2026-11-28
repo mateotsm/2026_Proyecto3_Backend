@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 import { UsersModule } from './modules/users/users.module.js';
 import { ImcModule } from './modules/imc/imc.module.js';
 import { ExercisesModule } from './modules/exercises/exercises.module.js';
@@ -25,10 +26,12 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js';
         password: configService.get<string>('DB_PASSWORD', ''),
         database: configService.get<string>('DB_NAME', 'gym_db'),
         autoLoadEntities: true,
-        synchronize: configService.get<string>('DB_SYNCHRONIZE', 'true') === 'true',
+        synchronize:
+          configService.get<string>('DB_SYNCHRONIZE', 'true') === 'true',
         logging: configService.get<string>('DB_LOGGING', 'true') === 'true',
       }),
     }),
+    AuthModule,
     UsersModule,
     ImcModule,
     ExercisesModule,
@@ -39,4 +42,3 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js';
   providers: [AppService],
 })
 export class AppModule {}
-

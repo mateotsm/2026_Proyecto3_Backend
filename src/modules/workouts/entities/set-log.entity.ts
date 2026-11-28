@@ -5,7 +5,9 @@ import {
   CreateDateColumn,
   ManyToOne,
   JoinColumn,
+  type Relation,
 } from 'typeorm';
+import { decimalTransformer } from '../../../common/transformers/decimal.transformer.js';
 import { FailureType } from '../../../common/enums/index.js';
 import { WorkoutSession } from './workout-session.entity.js';
 import { RoutineExercise } from '../../routines/entities/routine-exercise.entity.js';
@@ -19,7 +21,7 @@ export class SetLog {
     onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'sessionId' })
-  session: WorkoutSession;
+  session: Relation<WorkoutSession>;
 
   @Column({ name: 'sessionId' })
   sessionId: string;
@@ -28,7 +30,7 @@ export class SetLog {
     onDelete: 'RESTRICT',
   })
   @JoinColumn({ name: 'routineExerciseId' })
-  routineExercise: RoutineExercise;
+  routineExercise: Relation<RoutineExercise>;
 
   @Column({ name: 'routineExerciseId' })
   routineExerciseId: string;
@@ -36,7 +38,13 @@ export class SetLog {
   @Column({ type: 'int' })
   numeroSerie: number;
 
-  @Column({ type: 'decimal', precision: 5, scale: 2, default: 0 })
+  @Column({
+    type: 'decimal',
+    transformer: decimalTransformer,
+    precision: 5,
+    scale: 2,
+    default: 0,
+  })
   pesoRealKg: number;
 
   @Column({ type: 'int', nullable: true })
@@ -55,4 +63,3 @@ export class SetLog {
   @CreateDateColumn()
   createdAt: Date;
 }
-

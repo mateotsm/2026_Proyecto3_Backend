@@ -5,7 +5,9 @@ import {
   CreateDateColumn,
   ManyToOne,
   JoinColumn,
+  type Relation,
 } from 'typeorm';
+import { decimalTransformer } from '../../../common/transformers/decimal.transformer.js';
 import { ImcClassification } from '../../../common/enums/index.js';
 import { User } from '../../users/entities/user.entity.js';
 
@@ -16,18 +18,33 @@ export class ImcRecord {
 
   @ManyToOne(() => User, (user) => user.imcRecords, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'userId' })
-  user: User;
+  user: Relation<User>;
 
   @Column({ name: 'userId' })
   userId: string;
 
-  @Column({ type: 'decimal', precision: 5, scale: 2 })
+  @Column({
+    type: 'decimal',
+    transformer: decimalTransformer,
+    precision: 5,
+    scale: 2,
+  })
   pesoKg: number;
 
-  @Column({ type: 'decimal', precision: 5, scale: 2 })
+  @Column({
+    type: 'decimal',
+    transformer: decimalTransformer,
+    precision: 5,
+    scale: 2,
+  })
   alturaCm: number;
 
-  @Column({ type: 'decimal', precision: 5, scale: 2 })
+  @Column({
+    type: 'decimal',
+    transformer: decimalTransformer,
+    precision: 5,
+    scale: 2,
+  })
   imcCalculado: number;
 
   @Column({
@@ -42,4 +59,3 @@ export class ImcRecord {
   @CreateDateColumn()
   fechaRegistro: Date;
 }
-

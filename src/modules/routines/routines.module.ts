@@ -9,4 +9,3 @@ import { RoutineExercise } from './entities/routine-exercise.entity.js';
   exports: [TypeOrmModule],
 })
 export class RoutinesModule {}
-
