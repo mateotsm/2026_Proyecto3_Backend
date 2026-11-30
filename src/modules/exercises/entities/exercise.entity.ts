@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   OneToMany,
+  type Relation,
 } from 'typeorm';
 import { MuscleGroup, ExerciseType } from '../../../common/enums/index.js';
 import { RoutineExercise } from '../../routines/entities/routine-exercise.entity.js';
@@ -37,7 +38,7 @@ export class Exercise {
   tipo: ExerciseType;
 
   @OneToMany(() => RoutineExercise, (re) => re.exercise)
-  routineExercises: RoutineExercise[];
+  routineExercises: Relation<RoutineExercise[]>;
 
   @CreateDateColumn()
   createdAt: Date;

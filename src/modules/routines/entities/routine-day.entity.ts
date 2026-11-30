@@ -5,6 +5,7 @@ import {
   ManyToOne,
   JoinColumn,
   OneToMany,
+  type Relation,
 } from 'typeorm';
 import { MuscleGroup } from '../../../common/enums/index.js';
 import { Routine } from './routine.entity.js';
@@ -18,7 +19,7 @@ export class RoutineDay {
 
   @ManyToOne(() => Routine, (routine) => routine.dias, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'routineId' })
-  routine: Routine;
+  routine: Relation<Routine>;
 
   @Column({ name: 'routineId' })
   routineId: string;
@@ -35,9 +36,9 @@ export class RoutineDay {
   @OneToMany(() => RoutineExercise, (re) => re.routineDay, {
     cascade: true,
   })
-  ejercicios: RoutineExercise[];
+  ejercicios: Relation<RoutineExercise[]>;
 
   @OneToMany(() => WorkoutSession, (ws) => ws.routineDay)
-  sesiones: WorkoutSession[];
+  sesiones: Relation<WorkoutSession[]>;
 }
 

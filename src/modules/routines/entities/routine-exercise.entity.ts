@@ -5,6 +5,7 @@ import {
   ManyToOne,
   JoinColumn,
   OneToMany,
+  type Relation,
 } from 'typeorm';
 import { Intensity } from '../../../common/enums/index.js';
 import { RoutineDay } from './routine-day.entity.js';
@@ -18,7 +19,7 @@ export class RoutineExercise {
 
   @ManyToOne(() => RoutineDay, (day) => day.ejercicios, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'routineDayId' })
-  routineDay: RoutineDay;
+  routineDay: Relation<RoutineDay>;
 
   @Column({ name: 'routineDayId' })
   routineDayId: string;
@@ -27,7 +28,7 @@ export class RoutineExercise {
     onDelete: 'RESTRICT',
   })
   @JoinColumn({ name: 'exerciseId' })
-  exercise: Exercise;
+  exercise: Relation<Exercise>;
 
   @Column({ name: 'exerciseId' })
   exerciseId: string;
@@ -61,6 +62,6 @@ export class RoutineExercise {
   esDestacado: boolean;
 
   @OneToMany(() => SetLog, (log) => log.routineExercise)
-  logs: SetLog[];
+  logs: Relation<SetLog[]>;
 }
 

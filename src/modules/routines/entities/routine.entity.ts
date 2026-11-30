@@ -7,6 +7,7 @@ import {
   ManyToOne,
   JoinColumn,
   OneToMany,
+  type Relation,
 } from 'typeorm';
 import { ObjectiveType } from '../../../common/enums/index.js';
 import { User } from '../../users/entities/user.entity.js';
@@ -21,7 +22,7 @@ export class Routine {
     onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'clienteId' })
-  cliente: User;
+  cliente: Relation<User>;
 
   @Column({ name: 'clienteId' })
   clienteId: string;
@@ -30,7 +31,7 @@ export class Routine {
     onDelete: 'RESTRICT',
   })
   @JoinColumn({ name: 'entrenadorId' })
-  entrenador: User;
+  entrenador: Relation<User>;
 
   @Column({ name: 'entrenadorId' })
   entrenadorId: string;
@@ -59,7 +60,7 @@ export class Routine {
   @OneToMany(() => RoutineDay, (day) => day.routine, {
     cascade: true,
   })
-  dias: RoutineDay[];
+  dias: Relation<RoutineDay[]>;
 
   @CreateDateColumn()
   createdAt: Date;

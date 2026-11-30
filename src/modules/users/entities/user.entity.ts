@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   OneToMany,
+  type Relation,
 } from 'typeorm';
 import { Role } from '../../../common/enums/index.js';
 import { ImcRecord } from '../../imc/entities/imc-record.entity.js';
@@ -39,16 +40,16 @@ export class User {
   alturaCm: number | null;
 
   @OneToMany(() => ImcRecord, (imc) => imc.user)
-  imcRecords: ImcRecord[];
+  imcRecords: Relation<ImcRecord[]>;
 
   @OneToMany(() => Routine, (routine) => routine.cliente)
-  rutinasRecibidas: Routine[];
+  rutinasRecibidas: Relation<Routine[]>;
 
   @OneToMany(() => Routine, (routine) => routine.entrenador)
-  rutinasCreadas: Routine[];
+  rutinasCreadas: Relation<Routine[]>;
 
   @OneToMany(() => WorkoutSession, (session) => session.cliente)
-  workoutSessions: WorkoutSession[];
+  workoutSessions: Relation<WorkoutSession[]>;
 
   @CreateDateColumn()
   createdAt: Date;

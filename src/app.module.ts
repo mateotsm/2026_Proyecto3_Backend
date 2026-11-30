@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { UsersModule } from './modules/users/users.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 import { ImcModule } from './modules/imc/imc.module.js';
 import { ExercisesModule } from './modules/exercises/exercises.module.js';
 import { RoutinesModule } from './modules/routines/routines.module.js';
@@ -30,6 +31,7 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js';
       }),
     }),
     UsersModule,
+    AuthModule,
     ImcModule,
     ExercisesModule,
     RoutinesModule,

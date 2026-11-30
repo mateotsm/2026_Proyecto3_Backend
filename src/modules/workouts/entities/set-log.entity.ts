@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   ManyToOne,
   JoinColumn,
+  type Relation,
 } from 'typeorm';
 import { FailureType } from '../../../common/enums/index.js';
 import { WorkoutSession } from './workout-session.entity.js';
@@ -19,7 +20,7 @@ export class SetLog {
     onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'sessionId' })
-  session: WorkoutSession;
+  session: Relation<WorkoutSession>;
 
   @Column({ name: 'sessionId' })
   sessionId: string;
@@ -28,7 +29,7 @@ export class SetLog {
     onDelete: 'RESTRICT',
   })
   @JoinColumn({ name: 'routineExerciseId' })
-  routineExercise: RoutineExercise;
+  routineExercise: Relation<RoutineExercise>;
 
   @Column({ name: 'routineExerciseId' })
   routineExerciseId: string;

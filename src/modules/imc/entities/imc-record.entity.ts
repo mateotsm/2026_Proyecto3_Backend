@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   ManyToOne,
   JoinColumn,
+  type Relation,
 } from 'typeorm';
 import { ImcClassification } from '../../../common/enums/index.js';
 import { User } from '../../users/entities/user.entity.js';
@@ -16,7 +17,7 @@ export class ImcRecord {
 
   @ManyToOne(() => User, (user) => user.imcRecords, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'userId' })
-  user: User;
+  user: Relation<User>;
 
   @Column({ name: 'userId' })
   userId: string;
