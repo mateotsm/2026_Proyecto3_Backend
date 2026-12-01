@@ -24,6 +24,9 @@ La cuenta administrativa se crea al iniciar solo si no existe ningún usuario `A
 | GET | `/exercises?grupoMuscular=&tipo=` | ADMIN | 03 |
 | POST | `/routines` | ADMIN | 04 a 10 |
 | GET | `/routines?clienteId=` | ADMIN | 11 |
+| GET | `/routines/me/active` | CLIENTE | 15, 16 |
+| POST | `/workouts/sets` | CLIENTE | 17 a 19 |
+| GET | `/workouts/today` | CLIENTE | 17, 19 |
 
 Las rutas privadas usan el encabezado `Authorization: Bearer <token>`.
 Toda ruta nueva exige token salvo que se marque con `@Public()`; para limitar por rol se usa `@Roles(...)`.
@@ -36,6 +39,15 @@ Toda ruta nueva exige token salvo que se marque con `@Public()`; para limitar po
 - Los ejercicios de fuerza deben ser de un grupo del día; los aeróbicos van en cualquiera.
 - Fuerza: el descanso sale de la intensidad (180, 120 o 60 s). Aeróbico: descanso manual.
 - Al crear una rutina, las anteriores del cliente quedan inactivas.
+
+## Reglas del entrenamiento
+
+- El cliente solo registra series de su rutina activa y dentro de su vigencia.
+- La primera serie del día crea la sesión y confirma la asistencia.
+- Volver a enviar la misma serie el mismo día la corrige; no se duplica.
+- No se admiten más series que las planificadas.
+- Fuerza: peso (0 si es con peso corporal) y repeticiones. Aeróbico: tiempo o repeticiones.
+- La fecha de la sesión es la del reloj del servidor.
 
 ## Pruebas
 

@@ -17,6 +17,13 @@ export class RoutinesController {
     return this.routinesService.create(dto, user.sub);
   }
 
+  /** Sobrescribe el rol de la clase: es la única ruta del cliente. */
+  @Roles(Role.CLIENTE)
+  @Get('me/active')
+  findActive(@CurrentUser() user: JwtPayload) {
+    return this.routinesService.findActive(user.sub);
+  }
+
   @Get()
   findByCliente(@Query() { clienteId }: FilterRoutinesDto) {
     return this.routinesService.findByCliente(clienteId);

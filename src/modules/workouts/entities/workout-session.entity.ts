@@ -6,13 +6,16 @@ import {
   ManyToOne,
   JoinColumn,
   OneToMany,
+  Unique,
   type Relation,
 } from 'typeorm';
 import { User } from '../../users/entities/user.entity.js';
 import { RoutineDay } from '../../routines/entities/routine-day.entity.js';
 import { SetLog } from './set-log.entity.js';
 
+/** Una sesión por cliente, fecha y día de rutina. */
 @Entity('workout_sessions')
+@Unique(['clienteId', 'fecha', 'routineDayId'])
 export class WorkoutSession {
   @PrimaryGeneratedColumn('uuid')
   id: string;
@@ -35,8 +38,9 @@ export class WorkoutSession {
   @Column({ name: 'routineDayId' })
   routineDayId: string;
 
+  /** AAAA-MM-DD */
   @Column({ type: 'date' })
-  fecha: Date;
+  fecha: string;
 
   @Column({ type: 'boolean', default: true })
   asistenciaConfirmada: boolean;

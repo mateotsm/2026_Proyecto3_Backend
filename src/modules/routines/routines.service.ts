@@ -87,6 +87,16 @@ export class RoutinesService {
     });
   }
 
+  /** HU-15 y HU-16: lo que el cliente tiene que entrenar. */
+  async findActive(clienteId: string) {
+    const rutina = await this.routines.findOne({
+      where: { clienteId, activa: true },
+      relations: RELATIONS,
+      order: ORDER,
+    });
+    return { rutina };
+  }
+
   /** HU-11: de la más reciente a la más antigua. */
   findByCliente(clienteId: string) {
     return this.routines.find({

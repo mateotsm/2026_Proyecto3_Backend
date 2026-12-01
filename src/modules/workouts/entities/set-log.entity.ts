@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   ManyToOne,
   JoinColumn,
+  Unique,
   type Relation,
 } from 'typeorm';
 import { decimalTransformer } from '../../../common/transformers/decimal.transformer.js';
@@ -13,6 +14,7 @@ import { WorkoutSession } from './workout-session.entity.js';
 import { RoutineExercise } from '../../routines/entities/routine-exercise.entity.js';
 
 @Entity('set_logs')
+@Unique(['sessionId', 'routineExerciseId', 'numeroSerie'])
 export class SetLog {
   @PrimaryGeneratedColumn('uuid')
   id: string;
