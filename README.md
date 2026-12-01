@@ -22,9 +22,20 @@ La cuenta administrativa se crea al iniciar solo si no existe ningún usuario `A
 | GET | `/users/clientes` | ADMIN | – |
 | POST | `/exercises` | ADMIN | 02 |
 | GET | `/exercises?grupoMuscular=&tipo=` | ADMIN | 03 |
+| POST | `/routines` | ADMIN | 04 a 10 |
+| GET | `/routines?clienteId=` | ADMIN | 11 |
 
 Las rutas privadas usan el encabezado `Authorization: Bearer <token>`.
 Toda ruta nueva exige token salvo que se marque con `@Public()`; para limitar por rol se usa `@Roles(...)`.
+
+## Reglas de las rutinas
+
+- Vigencia mensual: la fecha de fin va de 28 a 31 días después del inicio.
+- De 2 a 5 días; cada día admite uno o más grupos musculares, sin repetirlos en la semana.
+- Exactamente 2 ejercicios destacados por día.
+- Los ejercicios de fuerza deben ser de un grupo del día; los aeróbicos van en cualquiera.
+- Fuerza: el descanso sale de la intensidad (180, 120 o 60 s). Aeróbico: descanso manual.
+- Al crear una rutina, las anteriores del cliente quedan inactivas.
 
 ## Pruebas
 

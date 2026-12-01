@@ -5,6 +5,8 @@ export default defineConfig({
   plugins: [tsconfigPaths()],
   test: {
     globals: true,
+    // Comparten la base de pruebas: se ejecutan de a un archivo.
+    fileParallelism: false,
     root: './',
     include: ['**/*.e2e-spec.ts'],
   },
