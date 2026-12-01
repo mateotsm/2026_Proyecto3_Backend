@@ -27,7 +27,7 @@ export class Exercise {
   })
   grupoMuscular: MuscleGroup;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', length: 255, nullable: true })
   subgrupoMuscular: string | null;
 
   @Column({
