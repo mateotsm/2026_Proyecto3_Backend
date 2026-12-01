@@ -27,6 +27,10 @@ La cuenta administrativa se crea al iniciar solo si no existe ningún usuario `A
 | GET | `/routines/me/active` | CLIENTE | 15, 16 |
 | POST | `/workouts/sets` | CLIENTE | 17 a 19 |
 | GET | `/workouts/today` | CLIENTE | 17, 19 |
+| GET | `/workouts/attendance?clienteId=&desde=&hasta=` | ADMIN | 12 |
+| POST | `/imc` | CLIENTE | 20, 21 |
+| GET | `/imc/me` | CLIENTE | 22 |
+| GET | `/workouts/progress` | CLIENTE | 23 |
 
 Las rutas privadas usan el encabezado `Authorization: Bearer <token>`.
 Toda ruta nueva exige token salvo que se marque con `@Public()`; para limitar por rol se usa `@Roles(...)`.
@@ -48,6 +52,25 @@ Toda ruta nueva exige token salvo que se marque con `@Public()`; para limitar po
 - No se admiten más series que las planificadas.
 - Fuerza: peso (0 si es con peso corporal) y repeticiones. Aeróbico: tiempo o repeticiones.
 - La fecha de la sesión es la del reloj del servidor.
+
+## IMC
+
+- IMC = peso / estatura², con 2 decimales. Una medición por día: reenviarla la corrige.
+- Clasificación según la edad al registrar:
+
+| Edad | Normal desde | Sobrepeso desde | Obesidad desde | Referencia |
+| --- | --- | --- | --- | --- |
+| 2 a 17 | según edad | según edad | según edad | IOTF (Cole), promedio de ambos sexos |
+| 18 a 64 | 18,5 | 25 | 30 | OMS |
+| 65 o más | 22 | 28 | 30 | Sociedad Española de Geriatría y Gerontología |
+
+## Objetivos en ejercicios destacados
+
+El peso inicial es el máximo de la primera sesión de la rutina.
+
+- Fuerza: superar el peso inicial en una sesión posterior, con fallo muscular.
+- Resistencia: sin bajar del peso inicial, lograr las repeticiones objetivo con fallo técnico (con peso corporal alcanzan las repeticiones).
+- Aeróbico: alcanzar el tiempo o las repeticiones objetivo.
 
 ## Pruebas
 
