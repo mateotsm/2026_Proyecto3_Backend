@@ -44,6 +44,10 @@ Toda ruta nueva exige token salvo que se marque con `@Public()`; para limitar po
 - Fuerza: el descanso sale de la intensidad (180, 120 o 60 s). Aeróbico: descanso manual.
 - Al crear una rutina, las anteriores del cliente quedan inactivas.
 
+## Datos de ejemplo
+
+Con MySQL y el backend en marcha, `npm run seed` carga 10 ejercicios y dos clientes con rutina e historial de varias semanas (`ana@gym.com` y `bruno@gym.com`, contraseña `Demo12345`). Si los datos ya existen, no hace nada. Para empezar de cero, borrar la base `gym_db` y reiniciar el backend.
+
 ## Reglas del entrenamiento
 
 - El cliente solo registra series de su rutina activa y dentro de su vigencia.
