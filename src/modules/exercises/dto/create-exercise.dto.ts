@@ -35,4 +35,19 @@ export class CreateExerciseDto {
 
   @IsEnum(ExerciseType)
   tipo: ExerciseType;
+
+  @IsOptional()
+  @Transform(trim)
+  @IsString()
+  @MaxLength(500)
+  mediaUrl?: string;
+}
+
+export class UpdateMediaDto {
+  /** `null` quita el recurso actual. */
+  @IsOptional()
+  @Transform(trim)
+  @IsString()
+  @MaxLength(500)
+  mediaUrl: string | null;
 }

@@ -80,3 +80,12 @@ El peso inicial es el máximo de la primera sesión de la rutina.
 
 - `npm test` – unitarias
 - `npm run test:e2e` – de integración (necesitan MySQL y la base `gym_db_test`)
+
+## Multimedia de ejercicios
+
+Cada ejercicio puede llevar una imagen, un GIF o un video que explica cómo se hace.
+
+- **Subir archivo:** `POST /exercises/media` (ADMIN, multipart, campo `archivo`). Acepta jpg, png, gif, webp, mp4 y webm de hasta 20 MB. El formato se decide por el contenido del archivo, no por su nombre. Devuelve `mediaUrl`, que se usa al crear el ejercicio. Los archivos se guardan en `uploads/` (o en `UPLOADS_DIR`) y se sirven en `/uploads/...`.
+- **Pegar enlace:** `mediaUrl` puede ser un enlace `https` a una imagen o video, o a YouTube.
+- **Cambiar o quitar:** `PATCH /exercises/:id/media` con `{ "mediaUrl": "..." }` o `{ "mediaUrl": null }`.
+- **Catálogo ampliado:** `npm run seed:ejercicios` agrega unos 30 ejercicios con su descripción (se puede repetir sin duplicar).
