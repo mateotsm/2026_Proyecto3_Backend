@@ -23,6 +23,10 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js';
         type: 'postgres',
         // Las variables se leen del entorno (y del .env): ver database-config.ts.
         ...databaseConnection(process.env),
+        // Aiven exige SSL. Con DB_CA se verifica el certificado; sin ella, solo se cifra.
+        ssl: process.env.DB_CA
+          ? { ca: process.env.DB_CA, rejectUnauthorized: true }
+          : { rejectUnauthorized: false },
         // El plan gratuito de Aiven permite 20 conexiones: conviene un pool chico en producción.
         poolSize: Number(configService.get<number>('DB_POOL_SIZE', 10)),
         autoLoadEntities: true,
