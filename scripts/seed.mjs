@@ -2,7 +2,7 @@
 // y varias semanas de entrenamientos y mediciones de peso.
 // Uso (con el backend y MySQL en marcha):  npm run seed
 import { config } from 'dotenv';
-import { createConnection } from 'mysql2/promise';
+import pg from 'pg';
 
 config();
 const API =
@@ -32,13 +32,39 @@ async function call(path, { method = 'GET', body, token } = {}) {
   return data;
 }
 
-const db = await createConnection({
-  host: process.env.DB_HOST ?? 'localhost',
-  port: Number(process.env.DB_PORT ?? 3310),
-  user: process.env.DB_USER ?? 'root',
-  password: process.env.DB_PASSWORD ?? '',
-  database: process.env.DB_NAME ?? 'gym_db',
-});
+// Misma lógica que src/database-config.ts: DATABASE_URL o variables por separado, y SSL opcional.
+function dbConfig() {
+  const url = process.env.DATABASE_URL
+    ? new URL(process.env.DATABASE_URL)
+    : null;
+  const config = url
+    ? {
+        host: url.hostname,
+        port: Number(url.port || 5432),
+        user: decodeURIComponent(url.username),
+        password: decodeURIComponent(url.password),
+        database: decodeURIComponent(url.pathname.slice(1)),
+      }
+    : {
+        host: process.env.DB_HOST ?? 'localhost',
+        port: Number(process.env.DB_PORT ?? 5432),
+        user: process.env.DB_USER ?? 'postgres',
+        password: process.env.DB_PASSWORD ?? '',
+        database: process.env.DB_NAME ?? 'gym_db',
+      };
+  if (url && process.env.DB_NAME) config.database = process.env.DB_NAME;
+  if (process.env.DB_SSL === 'true') {
+    const ca = process.env.DB_SSL_CA?.replace(/\\n/g, '\n');
+    config.ssl = {
+      rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false',
+      ...(ca && { ca }),
+    };
+  }
+  return config;
+}
+
+const db = new pg.Client(dbConfig());
+await db.connect();
 
 try {
   const admin = (
@@ -51,10 +77,10 @@ try {
     })
   ).accessToken;
 
-  const [[existing]] = await db.query(
+  const { rowCount: yaCargado } = await db.query(
     "SELECT id FROM users WHERE email = 'ana@gym.com'",
   );
-  if (existing) {
+  if (yaCargado) {
     console.log('Los datos de ejemplo ya están cargados. No se hizo nada.');
     process.exit(0);
   }
@@ -155,7 +181,7 @@ try {
         }));
       }
     }
-    await db.query('UPDATE workout_sessions SET fecha = ? WHERE id = ?', [
+    await db.query('UPDATE workout_sessions SET fecha = $1 WHERE id = $2', [
       iso(offset),
       sessionId,
     ]);
@@ -167,10 +193,10 @@ try {
       token: client.token,
       body: { pesoKg },
     });
-    await db.query('UPDATE imc_records SET fechaRegistro = ? WHERE id = ?', [
-      iso(offset),
-      id,
-    ]);
+    await db.query(
+      'UPDATE imc_records SET "fechaRegistro" = $1 WHERE id = $2',
+      [iso(offset), id],
+    );
   };
 
   // --- Ana: fuerza, 3 semanas y media de historial ---
@@ -243,7 +269,7 @@ try {
     await weigh(ana, pesosCorporales[week], week < 3 ? offset : 0);
   }
   await db.query(
-    'UPDATE routines SET fechaInicio = ?, fechaFin = ? WHERE id = ?',
+    'UPDATE routines SET "fechaInicio" = $1, "fechaFin" = $2 WHERE id = $3',
     [iso(-21), iso(9), anaRoutine.id],
   );
 
@@ -290,7 +316,7 @@ try {
   );
   await weigh(bruno, 92, -7);
   await db.query(
-    'UPDATE routines SET fechaInicio = ?, fechaFin = ? WHERE id = ?',
+    'UPDATE routines SET "fechaInicio" = $1, "fechaFin" = $2 WHERE id = $3',
     [iso(-7), iso(23), brunoRoutine.id],
   );
 

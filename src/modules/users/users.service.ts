@@ -50,9 +50,10 @@ export class UsersService implements OnApplicationBootstrap {
       return await this.users.save(this.users.create(data));
     } catch (error) {
       // La restricción UNIQUE cubre también dos registros simultáneos.
+      // 23505 = unique_violation en PostgreSQL.
       if (
         error instanceof QueryFailedError &&
-        (error.driverError as { code?: string }).code === 'ER_DUP_ENTRY'
+        (error.driverError as { code?: string }).code === '23505'
       ) {
         throw new ConflictException('El correo ya está en uso');
       }

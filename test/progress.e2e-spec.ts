@@ -81,7 +81,7 @@ describe('Asistencias, IMC y progreso (e2e)', () => {
   const moveTo = (sessionId: string, fecha: string) =>
     app
       .get(DataSource)
-      .query('UPDATE workout_sessions SET fecha = ? WHERE id = ?', [
+      .query('UPDATE workout_sessions SET fecha = $1 WHERE id = $2', [
         fecha,
         sessionId,
       ]);
@@ -254,7 +254,7 @@ describe('Asistencias, IMC y progreso (e2e)', () => {
     const { body } = await weigh(client.token, 80).expect(201);
     await app
       .get(DataSource)
-      .query('UPDATE imc_records SET fechaRegistro = ? WHERE id = ?', [
+      .query('UPDATE imc_records SET "fechaRegistro" = $1 WHERE id = $2', [
         inDays(-7),
         body.id,
       ]);

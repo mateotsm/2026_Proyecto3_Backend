@@ -29,8 +29,9 @@ export class RoutineDay {
 
   /** Uno o más grupos; ninguno se repite entre días de la misma rutina (RN-03). */
   @Column({
-    type: 'set',
+    type: 'enum',
     enum: MuscleGroup,
+    array: true,
   })
   gruposMusculares: MuscleGroup[];
 
