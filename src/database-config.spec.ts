@@ -43,13 +43,13 @@ describe('databaseConnection', () => {
     });
   });
 
-  it('DB_NAME reemplaza la base de la URL (pruebas)', () => {
+  it('con DATABASE_URL, la base es la de la URL aunque exista DB_NAME', () => {
     expect(
       databaseConnection({
-        DATABASE_URL: 'postgres://u:p@h:1/prod',
-        DB_NAME: 'gym_db_test',
+        DATABASE_URL: 'postgres://u:p@h:1/defaultdb',
+        DB_NAME: 'gym_db',
       }).database,
-    ).toBe('gym_db_test');
+    ).toBe('defaultdb');
   });
 
   it('SSL: verifica con CA, o sin verificar si se indica', () => {

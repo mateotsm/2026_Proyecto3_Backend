@@ -52,7 +52,6 @@ function dbConfig() {
         password: process.env.DB_PASSWORD ?? '',
         database: process.env.DB_NAME ?? 'gym_db',
       };
-  if (url && process.env.DB_NAME) config.database = process.env.DB_NAME;
   if (process.env.DB_SSL === 'true') {
     const ca = process.env.DB_SSL_CA?.replace(/\\n/g, '\n');
     config.ssl = {

@@ -12,7 +12,8 @@ type Env = Record<string, string | undefined>;
 
 /**
  * Lee la conexión del entorno.
- * - `DATABASE_URL` (postgres://usuario:clave@host:puerto/base) tiene prioridad. Se ignora lo que
+ * - `DATABASE_URL` (postgres://usuario:clave@host:puerto/base) tiene prioridad sobre todas las demás variables
+ *   de conexión, incluida DB_NAME (la base es la que indica la URL). Se ignora lo que
  *   venga después del `?` (por ejemplo `sslmode=require`): el SSL se decide solo con las variables DB_SSL*.
  * - `DB_SSL=true` activa SSL (los servicios gestionados como Aiven lo exigen). Con `DB_SSL_CA`
  *   (el contenido del certificado de la CA) se verifica el servidor; sin ella hay que poner
@@ -35,9 +36,6 @@ export function databaseConnection(env: Env): DatabaseConnection {
         password: env.DB_PASSWORD ?? '',
         database: env.DB_NAME ?? 'gym_db',
       };
-
-  // DB_NAME manda sobre la URL para poder usar otra base en las pruebas.
-  if (url && env.DB_NAME) connection.database = env.DB_NAME;
 
   if (env.DB_SSL === 'true') {
     const ca = env.DB_SSL_CA?.replace(/\\n/g, '\n');

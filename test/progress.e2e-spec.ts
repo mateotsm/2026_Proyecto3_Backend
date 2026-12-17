@@ -6,6 +6,8 @@ import { DataSource } from 'typeorm';
 import { localDate } from '../src/common/utils/local-date.js';
 
 process.env.DB_NAME = process.env.DB_TEST_NAME ?? 'gym_db_test';
+// Las pruebas usan siempre la base local de pruebas, nunca una DATABASE_URL del entorno.
+delete process.env.DATABASE_URL;
 process.env.DB_LOGGING = 'false';
 process.env.JWT_SECRET = 'secreto-solo-para-pruebas';
 process.env.ADMIN_EMAIL = 'admin@gym.com';
