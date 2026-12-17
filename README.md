@@ -4,7 +4,7 @@ API REST de **TrainTrack**, un gestor de entrenamiento para gimnasios (Proyecto 
 
 - **Stack:** NestJS 12, TypeScript, TypeORM, PostgreSQL, JWT y bcrypt, Vitest y supertest.
 - **Demo en la nube:** https://two026-proyecto3-backend-fqga.onrender.com (backend en Render, base en Aiven). El plan gratuito duerme el servicio tras 15 minutos sin uso: la primera petición puede tardar cerca de un minuto.
-- **Frontend:** repositorio `2026_Proyecto3_Frontend`.
+- **Frontend:** repositorio `2026_Proyecto3_Frontend`, desplegado en https://two026-proyecto3-frontend-6w2p.onrender.com
 
 ## Puesta en marcha local
 
