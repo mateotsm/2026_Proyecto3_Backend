@@ -2,15 +2,21 @@ import {
   Entity,
   PrimaryGeneratedColumn,
   Column,
-  CreateDateColumn,
   ManyToOne,
   JoinColumn,
+<<<<<<< HEAD
+=======
+  Unique,
+>>>>>>> julian
   type Relation,
 } from 'typeorm';
+import { decimalTransformer } from '../../../common/transformers/decimal.transformer.js';
 import { ImcClassification } from '../../../common/enums/index.js';
 import { User } from '../../users/entities/user.entity.js';
 
+/** Una medición por cliente y fecha. */
 @Entity('imc_records')
+@Unique(['userId', 'fechaRegistro'])
 export class ImcRecord {
   @PrimaryGeneratedColumn('uuid')
   id: string;
@@ -22,13 +28,28 @@ export class ImcRecord {
   @Column({ name: 'userId' })
   userId: string;
 
-  @Column({ type: 'decimal', precision: 5, scale: 2 })
+  @Column({
+    type: 'decimal',
+    transformer: decimalTransformer,
+    precision: 5,
+    scale: 2,
+  })
   pesoKg: number;
 
-  @Column({ type: 'decimal', precision: 5, scale: 2 })
+  @Column({
+    type: 'decimal',
+    transformer: decimalTransformer,
+    precision: 5,
+    scale: 2,
+  })
   alturaCm: number;
 
-  @Column({ type: 'decimal', precision: 5, scale: 2 })
+  @Column({
+    type: 'decimal',
+    transformer: decimalTransformer,
+    precision: 5,
+    scale: 2,
+  })
   imcCalculado: number;
 
   @Column({
@@ -40,7 +61,7 @@ export class ImcRecord {
   @Column({ type: 'int' })
   edadAlRegistrar: number;
 
-  @CreateDateColumn()
-  fechaRegistro: Date;
+  /** AAAA-MM-DD */
+  @Column({ type: 'date' })
+  fechaRegistro: string;
 }
-

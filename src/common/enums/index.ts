@@ -6,6 +6,7 @@ export enum Role {
 export enum MuscleGroup {
   PECHO = 'PECHO',
   ESPALDA = 'ESPALDA',
+  HOMBROS = 'HOMBROS',
   BRAZOS = 'BRAZOS',
   PIERNAS = 'PIERNAS',
   ZONA_MEDIA = 'ZONA_MEDIA',
@@ -39,4 +40,3 @@ export enum ImcClassification {
   SOBREPESO = 'SOBREPESO',
   OBESIDAD = 'OBESIDAD',
 }
-

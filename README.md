@@ -1,114 +1,131 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# TrainTrack – Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+API REST de **TrainTrack**, un gestor de entrenamiento para gimnasios (Proyecto 3, Ingeniería y Calidad de Software, UTN FRVM). Los profesores planifican rutinas mensuales y los clientes registran cada serie, su peso y su IMC.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+- **Stack:** NestJS 12, TypeScript, TypeORM, PostgreSQL, JWT y bcrypt, Vitest y supertest.
+- **Demo en la nube:** https://two026-proyecto3-backend-fqga.onrender.com (backend en Render, base en Aiven). El plan gratuito duerme el servicio tras 15 minutos sin uso: la primera petición puede tardar cerca de un minuto.
+- **Frontend:** repositorio `2026_Proyecto3_Frontend`, desplegado en https://two026-proyecto3-frontend-6w2p.onrender.com
 
-## Description
+## Puesta en marcha local
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+1. Requisitos: Node.js 22 o superior y PostgreSQL 16 (puerto 5432 por defecto).
+2. Crear las bases: `CREATE DATABASE gym_db; CREATE DATABASE gym_db_test;`
+3. Copiar `.env.example` como `.env` y completar `DB_PASSWORD`, `JWT_SECRET` y `ADMIN_PASSWORD` (y `DB_PORT` si PostgreSQL no usa el 5432).
+4. `npm install`
+5. `npm run start:dev` (queda en http://localhost:3000).
 
-## Project setup
+La cuenta administrativa se crea al iniciar solo si no existe ningún usuario `ADMIN`.
 
-```bash
-$ npm install
-```
+## Variables de entorno
 
-## Compile and run the project
+| Variable                                                  | Descripción                                                                                                | Por defecto                                  |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `PORT`                                                    | Puerto HTTP (Render lo define solo)                                                                        | `3000`                                       |
+| `DATABASE_URL`                                            | URL completa de PostgreSQL; si está, reemplaza a las `DB_*` y su base manda sobre `DB_NAME`                | –                                            |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Conexión por campos separados                                                                              | `localhost`, `5432`, `postgres`, –, `gym_db` |
+| `DB_SSL`                                                  | `true` para servicios gestionados                                                                          | `false`                                      |
+| `DB_SSL_CA`                                               | Certificado de la CA (saltos de línea como `\n`)                                                           | –                                            |
+| `DB_SSL_REJECT_UNAUTHORIZED`                              | `false` para aceptar el certificado sin CA                                                                 | `true`                                       |
+| `DB_POOL_SIZE`                                            | Conexiones del pool (Aiven gratuito admite 20)                                                             | `10`                                         |
+| `DB_SYNCHRONIZE`                                          | TypeORM crea y modifica tablas al iniciar. Usar `true` en el primer arranque y luego `false` en producción | `true`                                       |
+| `DB_LOGGING`                                              | Registrar las consultas SQL                                                                                | `true`                                       |
+| `FRONTEND_URL`                                            | Único origen permitido por CORS, sin barra final                                                           | `http://localhost:5173`                      |
+| `JWT_SECRET`, `JWT_EXPIRES_IN`                            | Clave y duración del token                                                                                 | –, `1d`                                      |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD`                           | Cuenta administrativa inicial                                                                              | –                                            |
+| `UPLOADS_DIR`                                             | Carpeta de archivos multimedia subidos                                                                     | `uploads/`                                   |
 
-```bash
-# development
-$ npm run start
+Las pruebas de integración ignoran `DATABASE_URL` y usan siempre `gym_db_test`, para no tocar nunca la base de la nube. Nunca se versionan `.env` ni credenciales.
 
-# watch mode
-$ npm run start:dev
+## Endpoints disponibles
 
-# production mode
-$ npm run start:prod
-```
+| Método | Ruta                                            | Acceso      | HU      |
+| ------ | ----------------------------------------------- | ----------- | ------- |
+| POST   | `/auth/register`                                | Público     | 13      |
+| POST   | `/auth/login`                                   | Público     | 01, 14  |
+| GET    | `/auth/me`                                      | Autenticado | –       |
+| GET    | `/users/clientes`                               | ADMIN       | –       |
+| POST   | `/exercises`                                    | ADMIN       | 02      |
+| GET    | `/exercises?grupoMuscular=&tipo=`               | ADMIN       | 03      |
+| POST   | `/routines`                                     | ADMIN       | 04 a 10 |
+| GET    | `/routines?clienteId=`                          | ADMIN       | 11      |
+| GET    | `/routines/me/active`                           | CLIENTE     | 15, 16  |
+| POST   | `/workouts/sets`                                | CLIENTE     | 17 a 19 |
+| GET    | `/workouts/today`                               | CLIENTE     | 17, 19  |
+| GET    | `/workouts/attendance?clienteId=&desde=&hasta=` | ADMIN       | 12      |
+| POST   | `/imc`                                          | CLIENTE     | 20, 21  |
+| GET    | `/imc/me`                                       | CLIENTE     | 22      |
+| GET    | `/workouts/progress`                            | CLIENTE     | 23      |
 
-## Run tests
+Las rutas privadas usan el encabezado `Authorization: Bearer <token>`.
+Toda ruta nueva exige token salvo que se marque con `@Public()`; para limitar por rol se usa `@Roles(...)`.
 
-```bash
-# unit tests
-$ npm run test
+## Reglas de las rutinas
 
-# e2e tests
-$ npm run test:e2e
+- Vigencia mensual: la fecha de fin va de 28 a 31 días después del inicio.
+- De 2 a 5 días; cada día admite uno o más grupos musculares, sin repetirlos en la semana.
+- Exactamente 2 ejercicios destacados por día.
+- Los ejercicios de fuerza deben ser de un grupo del día; los aeróbicos van en cualquiera.
+- Fuerza: el descanso sale de la intensidad (180, 120 o 60 s). Aeróbico: descanso manual.
+- Al crear una rutina, las anteriores del cliente quedan inactivas.
 
-# test coverage
-$ npm run test:cov
-```
+## Datos de ejemplo
 
-## Deployment
+Con PostgreSQL y el backend en marcha (la primera vez, para que existan las tablas), `npm run seed` carga 10 ejercicios y dos clientes con rutina e historial de varias semanas (`ana@gym.com` y `bruno@gym.com`, contraseña `Demo12345`). Si los datos ya existen, no hace nada. Para empezar de cero, borrar la base `gym_db` y reiniciar el backend.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## Reglas del entrenamiento
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+- El cliente solo registra series de su rutina activa y dentro de su vigencia.
+- La primera serie del día crea la sesión y confirma la asistencia.
+- Volver a enviar la misma serie el mismo día la corrige; no se duplica.
+- No se admiten más series que las planificadas.
+- Fuerza: peso (0 si es con peso corporal) y repeticiones. Aeróbico: tiempo o repeticiones.
+- La fecha de la sesión es la del reloj del servidor.
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+## IMC
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+- IMC = peso / estatura², con 2 decimales. Una medición por día: reenviarla la corrige.
+- Clasificación según la edad al registrar:
 
-## Observability
+| Edad     | Normal desde | Sobrepeso desde | Obesidad desde | Referencia                                    |
+| -------- | ------------ | --------------- | -------------- | --------------------------------------------- |
+| 2 a 17   | según edad   | según edad      | según edad     | IOTF (Cole), promedio de ambos sexos          |
+| 18 a 64  | 18,5         | 25              | 30             | OMS                                           |
+| 65 o más | 22           | 28              | 30             | Sociedad Española de Geriatría y Gerontología |
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
+## Objetivos en ejercicios destacados
 
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
+El peso inicial es el máximo de la primera sesión de la rutina.
 
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
+- Fuerza: superar el peso inicial en una sesión posterior, con fallo muscular.
+- Resistencia: sin bajar del peso inicial, lograr las repeticiones objetivo con fallo técnico (con peso corporal alcanzan las repeticiones).
+- Aeróbico: alcanzar el tiempo o las repeticiones objetivo.
 
-## Resources
+## Pruebas
 
-Check out a few resources that may come in handy when working with NestJS:
+- `npm test` – 46 pruebas unitarias; `npm run test:cov` agrega cobertura.
+- `npm run test:e2e` – 52 pruebas de integración (necesitan PostgreSQL y la base `gym_db_test`).
+- `npm run lint` y `npm run build` deben terminar sin errores.
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observer](https://observer.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## Multimedia de ejercicios
 
-## Support
+Cada ejercicio puede llevar una imagen, un GIF o un video que explica cómo se hace.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+- **Subir archivo:** `POST /exercises/media` (ADMIN, multipart, campo `archivo`). Acepta jpg, png, gif, webp, mp4 y webm de hasta 20 MB. El formato se decide por el contenido del archivo, no por su nombre. Devuelve `mediaUrl`, que se usa al crear el ejercicio. Los archivos se guardan en `uploads/` (o en `UPLOADS_DIR`) y se sirven en `/uploads/...`.
+- **Pegar enlace:** `mediaUrl` puede ser un enlace `https` a una imagen o video, o a YouTube.
+- **Cambiar o quitar:** `PATCH /exercises/:id/media` con `{ "mediaUrl": "..." }` o `{ "mediaUrl": null }`.
+- **Catálogo ampliado:** `npm run seed:ejercicios` agrega 32 ejercicios con su descripción (se puede repetir sin duplicar).
 
-## Stay in touch
+## Despliegue en la nube (Render y Aiven)
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Todo en planes gratuitos. La guía paso a paso está en el documento del equipo "Migración a PostgreSQL y despliegue en Render y Aiven".
 
-## License
+1. **Base de datos (Aiven):** crear un servicio PostgreSQL gratuito y copiar su _Service URI_. Aiven exige SSL; con la URI alcanza `DB_SSL=true` y `DB_SSL_REJECT_UNAUTHORIZED=false` (o `DB_SSL_CA`). Usar `DB_POOL_SIZE=5`.
+2. **Backend (Render, Web Service):** conectar este repositorio. Build: `npm install --include=dev && npm run build`. Start: `npm run start:prod`. Health check: `/`. Variables: `NODE_VERSION=22`, `DATABASE_URL`, `DB_SSL`, `DB_SSL_REJECT_UNAUTHORIZED`, `DB_POOL_SIZE`, `DB_SYNCHRONIZE=true` (solo el primer arranque, después `false`), `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` y `FRONTEND_URL` con la URL del frontend.
+3. **Datos iniciales:** desde la computadora, con `DATABASE_URL` apuntando a Aiven, `npm run seed` y `npm run seed:ejercicios`.
+4. **Frontend:** ver el README del repositorio del frontend.
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Limitaciones del plan gratuito: el backend duerme tras 15 minutos sin uso (arranque de cerca de un minuto); el disco de Render es efímero, por lo que los archivos subidos en `uploads/` se pierden al reiniciar y en producción conviene usar enlaces; Aiven puede apagar un servicio inactivo y no hay copias de seguridad automáticas (usar `pg_dump --no-owner --no-privileges` para respaldar o pasar los datos a otra base).
+
+## Migración desde MySQL
+
+El proyecto empezó con MySQL y pasó a PostgreSQL el 15/12/2026. Cambios principales: controlador `pg`; `gruposMusculares` pasó de `SET` a un arreglo de enumerados; el email duplicado se detecta con el código `23505`; el SQL de los scripts usa parámetros `$1` y columnas entre comillas.

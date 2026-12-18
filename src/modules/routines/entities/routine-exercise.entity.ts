@@ -7,6 +7,7 @@ import {
   OneToMany,
   type Relation,
 } from 'typeorm';
+import { decimalTransformer } from '../../../common/transformers/decimal.transformer.js';
 import { Intensity } from '../../../common/enums/index.js';
 import { RoutineDay } from './routine-day.entity.js';
 import { Exercise } from '../../exercises/entities/exercise.entity.js';
@@ -45,7 +46,13 @@ export class RoutineExercise {
   @Column({ type: 'int', nullable: true })
   tiempoSegundos: number | null;
 
-  @Column({ type: 'decimal', precision: 5, scale: 2, nullable: true })
+  @Column({
+    type: 'decimal',
+    transformer: decimalTransformer,
+    precision: 5,
+    scale: 2,
+    nullable: true,
+  })
   pesoSugeridoKg: number | null;
 
   @Column({
@@ -64,4 +71,3 @@ export class RoutineExercise {
   @OneToMany(() => SetLog, (log) => log.routineExercise)
   logs: Relation<SetLog[]>;
 }
-

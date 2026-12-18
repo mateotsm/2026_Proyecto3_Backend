@@ -7,6 +7,7 @@ import {
   OneToMany,
   type Relation,
 } from 'typeorm';
+import { decimalTransformer } from '../../../common/transformers/decimal.transformer.js';
 import { Role } from '../../../common/enums/index.js';
 import { ImcRecord } from '../../imc/entities/imc-record.entity.js';
 import { Routine } from '../../routines/entities/routine.entity.js';
@@ -20,7 +21,7 @@ export class User {
   @Column({ unique: true })
   email: string;
 
-  @Column()
+  @Column({ select: false })
   password: string;
 
   @Column()
@@ -34,9 +35,15 @@ export class User {
   rol: Role;
 
   @Column({ type: 'date', nullable: true })
-  fechaNacimiento: Date | null;
+  fechaNacimiento: string | null;
 
-  @Column({ type: 'decimal', precision: 5, scale: 2, nullable: true })
+  @Column({
+    type: 'decimal',
+    transformer: decimalTransformer,
+    precision: 5,
+    scale: 2,
+    nullable: true,
+  })
   alturaCm: number | null;
 
   @OneToMany(() => ImcRecord, (imc) => imc.user)
@@ -57,4 +64,3 @@ export class User {
   @UpdateDateColumn()
   updatedAt: Date;
 }
-

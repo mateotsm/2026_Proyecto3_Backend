@@ -9,6 +9,7 @@ import {
   OneToMany,
   type Relation,
 } from 'typeorm';
+import { decimalTransformer } from '../../../common/transformers/decimal.transformer.js';
 import { ObjectiveType } from '../../../common/enums/index.js';
 import { User } from '../../users/entities/user.entity.js';
 import { RoutineDay } from './routine-day.entity.js';
@@ -45,14 +46,20 @@ export class Routine {
   @Column({ type: 'text', nullable: true })
   objetivoDescripcion: string | null;
 
-  @Column({ type: 'decimal', precision: 5, scale: 2, nullable: true })
+  @Column({
+    type: 'decimal',
+    transformer: decimalTransformer,
+    precision: 5,
+    scale: 2,
+    nullable: true,
+  })
   imcObjetivo: number | null;
 
   @Column({ type: 'date' })
-  fechaInicio: Date;
+  fechaInicio: string;
 
   @Column({ type: 'date' })
-  fechaFin: Date;
+  fechaFin: string;
 
   @Column({ type: 'boolean', default: true })
   activa: boolean;
@@ -68,4 +75,3 @@ export class Routine {
   @UpdateDateColumn()
   updatedAt: Date;
 }
-

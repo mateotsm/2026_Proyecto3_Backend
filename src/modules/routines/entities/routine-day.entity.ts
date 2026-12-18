@@ -27,11 +27,13 @@ export class RoutineDay {
   @Column({ type: 'int' })
   diaNumero: number;
 
+  /** Uno o más grupos; ninguno se repite entre días de la misma rutina (RN-03). */
   @Column({
     type: 'enum',
     enum: MuscleGroup,
+    array: true,
   })
-  grupoMuscular: MuscleGroup;
+  gruposMusculares: MuscleGroup[];
 
   @OneToMany(() => RoutineExercise, (re) => re.routineDay, {
     cascade: true,
@@ -41,4 +43,3 @@ export class RoutineDay {
   @OneToMany(() => WorkoutSession, (ws) => ws.routineDay)
   sesiones: Relation<WorkoutSession[]>;
 }
-

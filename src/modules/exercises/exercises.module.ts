@@ -8,7 +8,10 @@ import { ExercisesService } from './exercises.service.js';
   imports: [TypeOrmModule.forFeature([Exercise])],
   controllers: [ExercisesController],
   providers: [ExercisesService],
+<<<<<<< HEAD
   exports: [TypeOrmModule, ExercisesService],
+=======
+  exports: [TypeOrmModule],
+>>>>>>> julian
 })
 export class ExercisesModule {}
-

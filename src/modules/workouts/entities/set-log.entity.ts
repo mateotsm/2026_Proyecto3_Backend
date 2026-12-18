@@ -5,13 +5,19 @@ import {
   CreateDateColumn,
   ManyToOne,
   JoinColumn,
+<<<<<<< HEAD
+=======
+  Unique,
+>>>>>>> julian
   type Relation,
 } from 'typeorm';
+import { decimalTransformer } from '../../../common/transformers/decimal.transformer.js';
 import { FailureType } from '../../../common/enums/index.js';
 import { WorkoutSession } from './workout-session.entity.js';
 import { RoutineExercise } from '../../routines/entities/routine-exercise.entity.js';
 
 @Entity('set_logs')
+@Unique(['sessionId', 'routineExerciseId', 'numeroSerie'])
 export class SetLog {
   @PrimaryGeneratedColumn('uuid')
   id: string;
@@ -37,7 +43,13 @@ export class SetLog {
   @Column({ type: 'int' })
   numeroSerie: number;
 
-  @Column({ type: 'decimal', precision: 5, scale: 2, default: 0 })
+  @Column({
+    type: 'decimal',
+    transformer: decimalTransformer,
+    precision: 5,
+    scale: 2,
+    default: 0,
+  })
   pesoRealKg: number;
 
   @Column({ type: 'int', nullable: true })
@@ -56,4 +68,3 @@ export class SetLog {
   @CreateDateColumn()
   createdAt: Date;
 }
-

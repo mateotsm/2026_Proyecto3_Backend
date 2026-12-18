@@ -11,4 +11,3 @@ import { UsersService } from './users.service.js';
   exports: [TypeOrmModule, UsersService],
 })
 export class UsersModule {}
-
